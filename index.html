@@ -1,0 +1,1565 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b13">
+<meta name="description" content="Explore the universe with COSMIC PLANETS. Discover planets, galaxies, black holes and real NASA space imagery.">
+<title>COSMIC PLANETS | Explore the Unknown</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --bg:#080b13;
+ --surface:#101521;
+ --surface2:#151c2a;
+ --text:#f4f6fb;
+ --muted:#929caf;
+ --line:rgba(255,255,255,.09);
+ --accent:#a8baff;
+ --max:1240px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+ line-height:1.6;
+ overflow-x:hidden;
+}
+
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+
+.container{
+ width:min(var(--max),90%);
+ margin:auto;
+}
+
+/* NAVIGATION */
+
+header{
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ z-index:50;
+ background:rgba(8,11,19,.88);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);
+}
+
+.nav{
+ height:76px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:25px;
+}
+
+.brand{
+ font-family:Manrope,sans-serif;
+ font-weight:800;
+ letter-spacing:2px;
+ font-size:17px;
+ white-space:nowrap;
+}
+
+.brand span{color:var(--accent)}
+
+.links{
+ display:flex;
+ gap:24px;
+ align-items:center;
+}
+
+.links a{
+ font-size:11px;
+ color:#c0c8d8;
+ letter-spacing:1px;
+ transition:.2s;
+}
+
+.links a:hover{color:white}
+
+.menu-btn{
+ display:none;
+ background:none;
+ border:0;
+ color:white;
+ font-size:24px;
+}
+
+/* HERO */
+
+.hero{
+ min-height:740px;
+ height:100vh;
+ max-height:950px;
+ display:flex;
+ align-items:center;
+ position:relative;
+ overflow:hidden;
+ background:#090e1b;
+}
+
+.hero-image{
+ position:absolute;
+ inset:0;
+ background-size:cover;
+ background-position:center;
+ opacity:.48;
+ transition:opacity .5s;
+}
+
+.hero:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:
+ linear-gradient(90deg,#080b13 0%,rgba(8,11,19,.82) 42%,rgba(8,11,19,.15) 100%),
+ linear-gradient(0deg,#080b13,transparent 35%);
+}
+
+.hero-content{
+ position:relative;
+ z-index:2;
+ padding-top:65px;
+ max-width:720px;
+}
+
+.eyebrow{
+ font-size:10px;
+ letter-spacing:4px;
+ color:var(--accent);
+ font-weight:700;
+}
+
+.hero h1{
+ font-family:Manrope,sans-serif;
+ font-size:clamp(48px,8vw,94px);
+ line-height:1.03;
+ letter-spacing:-4px;
+ margin:23px 0;
+}
+
+.hero h1 span{display:block;color:#aabaff}
+
+.hero p{
+ color:#c1c9d8;
+ font-size:16px;
+ max-width:520px;
+ line-height:1.9;
+}
+
+.actions{
+ display:flex;
+ gap:13px;
+ margin-top:32px;
+ flex-wrap:wrap;
+}
+
+.btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ padding:13px 21px;
+ border-radius:4px;
+ font-size:11px;
+ font-weight:700;
+ letter-spacing:1px;
+ border:1px solid var(--line);
+ transition:.2s;
+}
+
+.btn.primary{
+ background:#e6ebff;
+ color:#101521;
+ border-color:#e6ebff;
+}
+
+.btn:hover{transform:translateY(-2px)}
+
+.hero-note{
+ margin-top:45px;
+ color:#8c97aa;
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+/* GENERAL SECTIONS */
+
+section{padding:100px 0}
+
+.section-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:25px;
+ margin-bottom:34px;
+}
+
+.kicker{
+ font-size:10px;
+ letter-spacing:3px;
+ color:var(--accent);
+ font-weight:700;
+}
+
+.section-head h2{
+ font-family:Manrope,sans-serif;
+ font-size:clamp(28px,4vw,43px);
+ line-height:1.2;
+ margin-top:10px;
+ letter-spacing:-1px;
+}
+
+.section-head p{
+ color:var(--muted);
+ font-size:13px;
+ max-width:470px;
+ margin-top:10px;
+}
+
+.text-link{
+ font-size:11px;
+ color:var(--accent);
+ white-space:nowrap;
+}
+
+.band{
+ background:#0d121e;
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+}
+
+/* PLANETS */
+
+.planets{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:16px;
+}
+
+.planet{
+ background:var(--surface);
+ border:1px solid var(--line);
+ border-radius:7px;
+ overflow:hidden;
+ transition:.25s;
+ cursor:pointer;
+}
+
+.planet:hover{
+ transform:translateY(-5px);
+ border-color:#a8baff70;
+}
+
+.planet-img{
+ height:185px;
+ background:#141b2b;
+ position:relative;
+ overflow:hidden;
+}
+
+.planet-img img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:.5s;
+}
+
+.planet:hover .planet-img img{transform:scale(1.05)}
+
+.planet-body{padding:18px}
+
+.planet-number{
+ font-size:9px;
+ color:var(--accent);
+ letter-spacing:2px;
+}
+
+.planet h3{
+ font-family:Manrope,sans-serif;
+ font-size:16px;
+ margin:5px 0;
+}
+
+.planet p{
+ font-size:11px;
+ color:var(--muted);
+ line-height:1.7;
+}
+
+.open-label{
+ display:block;
+ color:#c4cfff;
+ font-size:10px;
+ margin-top:14px;
+}
+
+/* EXPLORATION TOPICS */
+
+.topic-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+
+.topic{
+ min-height:290px;
+ position:relative;
+ overflow:hidden;
+ border-radius:7px;
+ background:#141b2b;
+ border:1px solid var(--line);
+ display:flex;
+ align-items:end;
+ cursor:pointer;
+}
+
+.topic img{
+ position:absolute;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ inset:0;
+ transition:.5s;
+}
+
+.topic:hover img{transform:scale(1.06)}
+
+.topic:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(0deg,rgba(5,8,16,.97),rgba(5,8,16,.05) 85%);
+}
+
+.topic-copy{
+ position:relative;
+ z-index:2;
+ padding:24px;
+}
+
+.topic-copy small{
+ font-size:9px;
+ letter-spacing:2px;
+ color:#bdc9ff;
+}
+
+.topic-copy h3{
+ font-family:Manrope,sans-serif;
+ font-size:23px;
+ margin:5px 0;
+}
+
+.topic-copy p{
+ font-size:12px;
+ color:#c1c8d5;
+ max-width:330px;
+}
+
+.topic-copy span{
+ display:inline-block;
+ margin-top:13px;
+ font-size:10px;
+ color:#d5dcff;
+}
+
+/* NASA PHOTO GALLERY */
+
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:16px;
+}
+
+.photo{
+ background:var(--surface);
+ border:1px solid var(--line);
+ border-radius:6px;
+ overflow:hidden;
+}
+
+.photo img{
+ width:100%;
+ height:205px;
+ object-fit:cover;
+ background:#141b2b;
+}
+
+.photo-info{padding:14px}
+
+.photo-info h3{
+ font-size:12px;
+ line-height:1.5;
+}
+
+.photo-info p{
+ font-size:10px;
+ color:var(--muted);
+ margin-top:5px;
+}
+
+.photo-info a{
+ font-size:10px;
+ color:var(--accent);
+ display:inline-block;
+ margin-top:9px;
+}
+
+.loading{
+ padding:30px;
+ text-align:center;
+ color:var(--muted);
+ font-size:12px;
+}
+
+/* MISSIONS */
+
+.mission-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;
+}
+
+.mission{
+ padding:24px;
+ background:var(--surface);
+ border:1px solid var(--line);
+ border-radius:6px;
+}
+
+.mission small{
+ color:var(--accent);
+ font-size:9px;
+ letter-spacing:2px;
+}
+
+.mission h3{
+ font-family:Manrope,sans-serif;
+ font-size:17px;
+ margin:10px 0;
+}
+
+.mission p{
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.8;
+}
+
+.mission a{
+ display:inline-block;
+ color:var(--accent);
+ font-size:10px;
+ margin-top:15px;
+}
+
+/* FEATURED DISCOVERY */
+
+.daily{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:35px;
+ align-items:center;
+}
+
+.daily-image{
+ min-height:330px;
+ background:#131a29;
+ border-radius:7px;
+ overflow:hidden;
+}
+
+.daily-image img{
+ width:100%;
+ height:100%;
+ min-height:330px;
+ object-fit:cover;
+}
+
+.daily-copy h2{
+ font-family:Manrope,sans-serif;
+ font-size:clamp(26px,4vw,40px);
+ line-height:1.2;
+ margin:12px 0;
+}
+
+.daily-copy p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.9;
+}
+
+.daily-copy a{
+ display:inline-block;
+ margin-top:20px;
+ color:var(--accent);
+ font-size:11px;
+}
+
+/* SEARCH */
+
+.search-area{
+ background:#0d121e;
+ border-block:1px solid var(--line);
+}
+
+.search-box{
+ display:flex;
+ gap:10px;
+ max-width:700px;
+ margin-top:25px;
+}
+
+.search-box input{
+ flex:1;
+ min-width:0;
+ background:#141b29;
+ border:1px solid var(--line);
+ color:white;
+ padding:14px;
+ border-radius:4px;
+ outline:none;
+}
+
+.search-box input:focus{border-color:#a8baff}
+
+.search-box button{
+ background:#e6ebff;
+ color:#101521;
+ border:0;
+ padding:0 20px;
+ border-radius:4px;
+ font-size:11px;
+ font-weight:700;
+}
+
+.search-results{margin-top:25px}
+
+/* FOOTER */
+
+footer{
+ padding:55px 0 30px;
+ border-top:1px solid var(--line);
+ background:#060810;
+}
+
+.footer-top{
+ display:flex;
+ justify-content:space-between;
+ gap:30px;
+ flex-wrap:wrap;
+ padding-bottom:35px;
+}
+
+.footer-brand p{
+ font-size:12px;
+ color:var(--muted);
+ max-width:320px;
+ margin-top:12px;
+}
+
+.footer-links{
+ display:flex;
+ gap:22px;
+ flex-wrap:wrap;
+}
+
+.footer-links a{
+ font-size:11px;
+ color:var(--muted);
+}
+
+.credit-note{
+ font-size:10px;
+ color:#788397;
+ margin-top:25px;
+ line-height:1.8;
+}
+
+.copyright{
+ border-top:1px solid var(--line);
+ padding-top:20px;
+ color:#697487;
+ font-size:10px;
+ display:flex;
+ justify-content:space-between;
+ gap:20px;
+ flex-wrap:wrap;
+}
+
+/* MODAL */
+
+.modal{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.82);
+ z-index:100;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+
+.modal.show{display:flex}
+
+.modal-box{
+ width:min(680px,100%);
+ max-height:85vh;
+ overflow:auto;
+ background:#101725;
+ border:1px solid var(--line);
+ border-radius:8px;
+ padding:28px;
+ position:relative;
+}
+
+.modal-close{
+ position:absolute;
+ right:17px;
+ top:12px;
+ background:none;
+ border:0;
+ color:white;
+ font-size:25px;
+}
+
+.modal-box h2{
+ font-family:Manrope,sans-serif;
+ font-size:28px;
+ margin:15px 0;
+}
+
+.modal-box p{
+ font-size:13px;
+ color:#bac4d5;
+ line-height:1.9;
+}
+
+.modal-box img{
+ width:100%;
+ max-height:300px;
+ object-fit:cover;
+ border-radius:5px;
+ margin:15px 0;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+ .planets{grid-template-columns:repeat(2,1fr)}
+ .topic-grid{grid-template-columns:repeat(2,1fr)}
+ .links{gap:13px}
+ .links a{font-size:9px}
+}
+
+@media(max-width:650px){
+ .nav{height:66px}
+ .menu-btn{display:block}
+ .links{
+  display:none;
+  position:absolute;
+  top:66px;
+  left:0;
+  width:100%;
+  padding:20px;
+  background:#0b101c;
+  flex-direction:column;
+  align-items:flex-start;
+ }
+ .links.open{display:flex}
+ .links a{font-size:12px}
+ .hero{min-height:690px}
+ .hero h1{letter-spacing:-2px}
+ section{padding:72px 0}
+ .section-head{display:block}
+ .section-head .text-link{
+  display:inline-block;
+  margin-top:18px;
+ }
+ .planets{gap:10px}
+ .planet-img{height:135px}
+ .planet-body{padding:13px}
+ .topic-grid,.gallery,.mission-grid{grid-template-columns:1fr}
+ .topic{min-height:260px}
+ .daily{grid-template-columns:1fr}
+ .search-box{flex-wrap:wrap}
+ .search-box button{height:45px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a class="brand" href="#home">COSMIC <span>PLANETS</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+
+  <nav class="links" id="navLinks">
+   <a href="#home">HOME</a>
+   <a href="#planets">PLANETS</a>
+   <a href="#explore">EXPLORE</a>
+   <a href="#missions">MISSIONS</a>
+   <a href="#discoveries">DISCOVERIES</a>
+   <a href="#search">SEARCH</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+ <div class="hero-image" id="heroImage"></div>
+
+ <div class="container hero-content">
+  <div class="eyebrow">A JOURNEY THROUGH SPACE</div>
+
+  <h1>EXPLORE THE <span>UNKNOWN.</span></h1>
+
+  <p>
+   Discover distant worlds, extraordinary galaxies and the mysteries
+   that make our universe incredible.
+  </p>
+
+  <div class="actions">
+   <a class="btn primary" href="#explore">BEGIN EXPLORING ↗</a>
+   <a class="btn" href="#planets">OUR SOLAR SYSTEM</a>
+  </div>
+
+  <div class="hero-note">SPACE · SCIENCE · DISCOVERY</div>
+ </div>
+</section>
+
+<!-- PLANETS -->
+
+<section id="planets">
+ <div class="container">
+
+  <div class="section-head">
+   <div>
+    <div class="kicker">OUR SOLAR SYSTEM</div>
+    <h2>Eight worlds. One star.</h2>
+    <p>Meet the planets orbiting our Sun. Select a planet to learn more.</p>
+   </div>
+
+   <a class="text-link" href="https://science.nasa.gov/solar-system/planets/" target="_blank">
+    NASA PLANET GUIDE ↗
+   </a>
+  </div>
+
+  <div class="planets" id="planetGrid"></div>
+
+ </div>
+</section>
+
+<!-- SPACE TOPICS -->
+
+<section class="band" id="explore">
+ <div class="container">
+
+  <div class="section-head">
+   <div>
+    <div class="kicker">BEYOND THE PLANETS</div>
+    <h2>Explore the universe.</h2>
+    <p>
+     From the smallest moons to the largest cosmic structures,
+     there's always more to discover.
+    </p>
+   </div>
+  </div>
+
+  <div class="topic-grid" id="topicGrid"></div>
+
+ </div>
+</section>
+
+<!-- MISSIONS -->
+
+<section id="missions">
+ <div class="container">
+
+  <div class="section-head">
+   <div>
+    <div class="kicker">HUMANITY IN SPACE</div>
+    <h2>Exploration missions.</h2>
+    <p>Meet the spacecraft and telescopes helping us understand the cosmos.</p>
+   </div>
+
+   <a class="text-link" href="https://science.nasa.gov/missions/" target="_blank">
+    NASA MISSIONS ↗
+   </a>
+  </div>
+
+  <div class="mission-grid">
+
+   <article class="mission">
+    <small>SPACE TELESCOPE</small>
+    <h3>James Webb</h3>
+    <p>
+     A powerful space telescope observing distant galaxies,
+     stars and planetary atmospheres.
+    </p>
+    <a href="https://science.nasa.gov/mission/webb/" target="_blank">
+     EXPLORE MISSION ↗
+    </a>
+   </article>
+
+   <article class="mission">
+    <small>PLANETARY EXPLORATION</small>
+    <h3>Perseverance</h3>
+    <p>
+     A robotic rover exploring Mars and studying rocks
+     that may preserve clues about ancient environments.
+    </p>
+    <a href="https://science.nasa.gov/mission/mars-2020-perseverance/" target="_blank">
+     EXPLORE MISSION ↗
+    </a>
+   </article>
+
+   <article class="mission">
+    <small>DEEP SPACE</small>
+    <h3>Voyager</h3>
+    <p>
+     Twin spacecraft exploring the outer solar system
+     and travelling through interstellar space.
+    </p>
+    <a href="https://science.nasa.gov/mission/voyager/" target="_blank">
+     EXPLORE MISSION ↗
+    </a>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- FEATURED DISCOVERY -->
+
+<section class="band" id="discoveries">
+ <div class="container daily">
+
+  <div class="daily-image">
+   <img id="dailyImage" alt="NASA astronomy image" loading="lazy">
+  </div>
+
+  <div class="daily-copy">
+   <div class="kicker">FROM NASA'S IMAGE LIBRARY</div>
+   <h2>Look deeper into space.</h2>
+
+   <p id="dailyDescription">
+    Discover real photographs and mission imagery from NASA's image collection.
+    Explore the source and learn about the objects in each image.
+   </p>
+
+   <a id="dailyLink" href="https://images.nasa.gov/" target="_blank">
+    EXPLORE NASA IMAGES ↗
+   </a>
+  </div>
+
+ </div>
+</section>
+
+<!-- NASA SEARCH -->
+
+<section id="search">
+ <div class="container">
+
+  <div class="kicker">THE NASA IMAGE LIBRARY</div>
+
+  <h2 style="font-family:Manrope;font-size:clamp(28px,4vw,42px);margin-top:10px">
+   Search the universe.
+  </h2>
+
+  <p style="color:var(--muted);font-size:13px;margin-top:10px">
+   Search NASA's collection for real space photographs and mission images.
+  </p>
+
+  <form class="search-box" id="searchForm">
+   <input
+    id="searchInput"
+    type="search"
+    placeholder="Try: Saturn, Orion Nebula, Mars..."
+    aria-label="Search NASA images"
+   >
+   <button type="submit">SEARCH</button>
+  </form>
+
+  <div class="search-results" id="searchResults"></div>
+
+ </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+ <div class="container">
+
+  <div class="footer-top">
+
+   <div class="footer-brand">
+    <a class="brand" href="#home">COSMIC <span>PLANETS</span></a>
+    <p>
+     A place to explore space, discover science
+     and look beyond our world.
+    </p>
+   </div>
+
+   <div class="footer-links">
+    <a href="#planets">Planets</a>
+    <a href="#explore">Explore</a>
+    <a href="#missions">Missions</a>
+    <a href="#search">NASA images</a>
+   </div>
+
+  </div>
+
+  <div class="credit-note">
+   Image search powered by the NASA Image and Video Library API.
+   Individual image titles and credits are shown where available.
+   Some NASA library items may contain third-party material;
+   check the original source and usage rights before reusing an image elsewhere.
+   COSMIC PLANETS is an independent educational project and is not affiliated
+   with or endorsed by NASA.
+  </div>
+
+  <div class="copyright">
+   <span>© 2026 COSMIC PLANETS</span>
+   <span>EXPLORE THE UNKNOWN.</span>
+  </div>
+
+ </div>
+</footer>
+
+<!-- POPUP -->
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+ <div class="modal-box">
+
+  <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+
+  <div class="kicker">SPACE EXPLORER</div>
+
+  <h2 id="modalTitle"></h2>
+
+  <div id="modalContent"></div>
+
+ </div>
+
+</div>
+
+<script>
+"use strict";
+
+/* NASA IMAGE API */
+
+const NASA = "https://images-api.nasa.gov/search";
+
+/* PLANET INFORMATION */
+
+const planets = [
+
+ {
+  name:"Mercury",
+  number:"01",
+  query:"Mercury planet MESSENGER",
+  desc:"The smallest planet and the closest to the Sun.",
+  fact:"Mercury has a heavily cratered surface and almost no atmosphere to retain heat.",
+  more:"Mercury is the smallest planet in our solar system. Its surface is covered in craters, and temperatures vary dramatically between day and night."
+ },
+
+ {
+  name:"Venus",
+  number:"02",
+  query:"Venus planet Magellan",
+  desc:"A rocky world covered by thick clouds.",
+  fact:"Venus has an extremely hot surface and a dense atmosphere.",
+  more:"Venus is similar in size to Earth, but its thick atmosphere traps heat. It rotates very slowly and in the opposite direction to most planets."
+ },
+
+ {
+  name:"Earth",
+  number:"03",
+  query:"Earth planet Blue Marble NASA",
+  desc:"Our home and the only known world with life.",
+  fact:"About 71 percent of Earth's surface is covered by water.",
+  more:"Earth has liquid water on its surface, a protective atmosphere and a magnetic field. It is the only world currently known to support life."
+ },
+
+ {
+  name:"Mars",
+  number:"04",
+  query:"Mars planet Perseverance NASA",
+  desc:"The red planet, with ancient valleys and volcanoes.",
+  fact:"Mars is home to Olympus Mons, the largest known volcano in the solar system.",
+  more:"Mars is a cold desert world. Robotic explorers study its rocks, climate and history to understand whether it could once have supported microbial life."
+ },
+
+ {
+  name:"Jupiter",
+  number:"05",
+  query:"Jupiter planet Juno NASA",
+  desc:"The largest planet in our solar system.",
+  fact:"Jupiter has a giant storm called the Great Red Spot.",
+  more:"Jupiter is a gas giant with powerful storms, faint rings and many moons. Its moon Europa is an important target in the search for habitable environments."
+ },
+
+ {
+  name:"Saturn",
+  number:"06",
+  query:"Saturn Cassini NASA",
+  desc:"A gas giant famous for its magnificent rings.",
+  fact:"Saturn's rings are made mostly of pieces of ice and rocky material.",
+  more:"Saturn is a gas giant with an extensive ring system. It has many moons, including Titan, which has lakes of liquid methane and ethane."
+ },
+
+ {
+  name:"Uranus",
+  number:"07",
+  query:"Uranus Voyager 2 NASA",
+  desc:"An ice giant that rotates on its side.",
+  fact:"Uranus has an extreme axial tilt of about 98 degrees.",
+  more:"Uranus is a pale blue-green ice giant. Its atmosphere contains hydrogen, helium and methane, which helps give it its colour."
+ },
+
+ {
+  name:"Neptune",
+  number:"08",
+  query:"Neptune Voyager 2 NASA",
+  desc:"A distant blue world with powerful winds.",
+  fact:"Neptune is the most distant planet from the Sun.",
+  more:"Neptune is a cold, dark ice giant. It has supersonic winds and a large moon called Triton, which travels around it in a backward orbit."
+ }
+
+];
+
+/* EXPLORATION CATEGORIES */
+
+const topics = [
+
+ {
+  name:"Black Holes",
+  tag:"EXTREME GRAVITY",
+  query:"black hole Event Horizon Telescope",
+  desc:"Explore regions where gravity is so strong that not even light can escape.",
+  more:"A black hole forms when matter is compressed into an extremely small region. Its event horizon marks the boundary beyond which light cannot escape."
+ },
+
+ {
+  name:"Galaxies",
+  tag:"COSMIC CITIES",
+  query:"Hubble spiral galaxy NASA",
+  desc:"Discover enormous collections of stars, gas, dust and dark matter.",
+  more:"Galaxies come in different shapes, including spiral, elliptical and irregular. Our solar system is part of the Milky Way."
+ },
+
+ {
+  name:"Nebulae",
+  tag:"STELLAR NURSERIES",
+  query:"James Webb nebula NASA",
+  desc:"Vast clouds of gas and dust where stars can form.",
+  more:"Nebulae are clouds of gas and dust. Some are regions where stars are born, while others are created when stars reach the end of their lives."
+ },
+
+ {
+  name:"Exoplanets",
+  tag:"OTHER WORLDS",
+  query:"exoplanet artist concept NASA",
+  desc:"Explore planets orbiting stars beyond our solar system.",
+  more:"Exoplanets are planets outside our solar system. Scientists find them using methods such as observing a planet pass in front of its star."
+ },
+
+ {
+  name:"Moons",
+  tag:"NATURAL SATELLITES",
+  query:"Jupiter Europa moon NASA",
+  desc:"Meet the fascinating moons orbiting planets across our system.",
+  more:"Moons come in many sizes and types. Some have volcanoes, underground oceans, thick atmospheres or ancient cratered surfaces."
+ },
+
+ {
+  name:"Supernovae",
+  tag:"COSMIC EVENTS",
+  query:"supernova remnant NASA Chandra",
+  desc:"Discover the powerful explosions that mark the lives of stars.",
+  more:"A supernova is a powerful stellar explosion. These events spread elements into space and can leave behind neutron stars or black holes."
+ },
+
+ {
+  name:"Neutron Stars",
+  tag:"DENSE STARS",
+  query:"neutron star NASA illustration",
+  desc:"Explore some of the densest objects known in the universe.",
+  more:"Neutron stars are compact remnants of certain exploded stars. They can pack more mass than the Sun into a sphere only a few dozen kilometres wide."
+ },
+
+ {
+  name:"The Sun",
+  tag:"OUR STAR",
+  query:"Sun Solar Dynamics Observatory NASA",
+  desc:"Study the star at the centre of our solar system.",
+  more:"The Sun is a star made mostly of hydrogen and helium. Its energy supports life on Earth and drives space weather throughout the solar system."
+ },
+
+ {
+  name:"The Universe",
+  tag:"THE BIG PICTURE",
+  query:"Hubble deep field universe NASA",
+  desc:"Explore the Big Bang, dark matter and the observable universe.",
+  more:"The observable universe contains billions of galaxies. Scientists study its expansion, its earliest light and the mysterious effects of dark matter and dark energy."
+ }
+
+];
+
+/* HELPER FUNCTIONS */
+
+const topicGrid = document.getElementById("topicGrid");
+const planetGrid = document.getElementById("planetGrid");
+const modal = document.getElementById("modal");
+
+function escapeHTML(value) {
+ return String(value || "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+/* NASA SEARCH */
+
+async function nasaSearch(query,count=4) {
+
+ const url = NASA +
+  "?q=" + encodeURIComponent(query) +
+  "&media_type=image&page_size=" + count;
+
+ const response = await fetch(url);
+
+ if(!response.ok) {
+  throw new Error("NASA image search unavailable");
+ }
+
+ const data = await response.json();
+
+ return (data.collection?.items || []).filter(item =>
+  item.links?.[0]?.href && item.data?.[0]
+ );
+
+}
+
+/* IMAGE INFORMATION */
+
+function imageURL(item) {
+
+ return item.links?.find(link =>
+  link.render === "image"
+ )?.href || item.links?.[0]?.href || "";
+
+}
+
+function itemCredit(item) {
+
+ const d = item.data?.[0] || {};
+
+ return d.photographer || d.center || "NASA Image and Video Library";
+
+}
+
+function itemTitle(item) {
+
+ return item.data?.[0]?.title || "NASA space image";
+
+}
+
+function itemDescription(item) {
+
+ const d = item.data?.[0] || {};
+
+ return d.description || d.title || "Explore this image in the NASA collection.";
+
+}
+
+function sourceURL(item) {
+
+ const id = item.data?.[0]?.nasa_id;
+
+ return id
+  ? "https://images.nasa.gov/details/" + encodeURIComponent(id)
+  : "https://images.nasa.gov/";
+
+}
+
+/* POPUP SYSTEM */
+
+function openModal(title,content) {
+
+ document.getElementById("modalTitle").textContent = title;
+
+ document.getElementById("modalContent").innerHTML = content;
+
+ modal.classList.add("show");
+
+ document.body.style.overflow = "hidden";
+
+}
+
+function closeModal() {
+
+ modal.classList.remove("show");
+
+ document.body.style.overflow = "";
+
+}
+
+document.getElementById("modalClose").addEventListener("click",closeModal);
+
+modal.addEventListener("click",e => {
+ if(e.target === modal) closeModal();
+});
+
+document.addEventListener("keydown",e => {
+ if(e.key === "Escape") closeModal();
+});
+
+/* PLANET CARDS */
+
+function renderPlanets() {
+
+ planetGrid.innerHTML = planets.map(p => `
+
+  <article class="planet" data-planet="${p.name}">
+
+   <div class="planet-img">
+    <img loading="lazy" id="planet-${p.name}" alt="${p.name} NASA image">
+   </div>
+
+   <div class="planet-body">
+
+    <div class="planet-number">PLANET ${p.number}</div>
+
+    <h3>${p.name}</h3>
+
+    <p>${p.desc}</p>
+
+    <span class="open-label">DISCOVER MORE ↗</span>
+
+   </div>
+
+  </article>
+
+ `).join("");
+
+ planets.forEach(p => {
+
+  const card = planetGrid.querySelector(
+   '[data-planet="' + p.name + '"]'
+  );
+
+  card.addEventListener("click",() => {
+
+   openModal(p.name,`
+
+    <p>${escapeHTML(p.more)}</p>
+
+    <p style="margin-top:14px">
+     <strong>QUICK FACT</strong><br>
+     ${escapeHTML(p.fact)}
+    </p>
+
+    <p style="margin-top:15px">
+     <a style="color:#b9c8ff"
+      target="_blank"
+      href="https://science.nasa.gov/solar-system/planets/">
+      READ NASA'S PLANET GUIDE ↗
+     </a>
+    </p>
+
+   `);
+
+  });
+
+  nasaSearch(p.query,3).then(items => {
+
+   const img = document.getElementById("planet-" + p.name);
+
+   if(items[0] && img) {
+    img.src = imageURL(items[0]);
+   }
+
+  }).catch(() => {});
+
+ });
+
+}
+
+/* EXPLORATION CARDS */
+
+function renderTopics() {
+
+ topicGrid.innerHTML = topics.map((t,i) => `
+
+  <article class="topic" data-topic="${i}">
+
+   <img loading="lazy" id="topic-${i}" alt="${t.name} space image">
+
+   <div class="topic-copy">
+
+    <small>${t.tag}</small>
+
+    <h3>${t.name}</h3>
+
+    <p>${t.desc}</p>
+
+    <span>EXPLORE TOPIC ↗</span>
+
+   </div>
+
+  </article>
+
+ `).join("");
+
+ topics.forEach((t,i) => {
+
+  const card = topicGrid.querySelector(
+   '[data-topic="' + i + '"]'
+  );
+
+  card.addEventListener("click",() => {
+
+   openModal(t.name,`
+
+    <p>${escapeHTML(t.more)}</p>
+
+    <p style="margin-top:15px">
+     <a style="color:#b9c8ff"
+      target="_blank"
+      href="https://science.nasa.gov/">
+      EXPLORE NASA SCIENCE ↗
+     </a>
+    </p>
+
+    <div id="modalPhotos" class="loading">
+     Finding NASA images...
+    </div>
+
+   `);
+
+   nasaSearch(t.query,3).then(items => {
+
+    const area = document.getElementById("modalPhotos");
+
+    if(!area) return;
+
+    area.className = "";
+
+    area.innerHTML = items.map(item => `
+
+     <div style="margin-top:16px">
+
+      <img
+       src="${escapeHTML(imageURL(item))}"
+       alt="${escapeHTML(itemTitle(item))}"
+       style="width:100%;max-height:230px;object-fit:cover"
+      >
+
+      <p style="font-size:10px;color:#9ba8bd">
+       ${escapeHTML(itemTitle(item))}
+       · ${escapeHTML(itemCredit(item))}
+      </p>
+
+      <a
+       style="font-size:10px;color:#b9c8ff"
+       target="_blank"
+       href="${escapeHTML(sourceURL(item))}">
+       VIEW ORIGINAL ↗
+      </a>
+
+     </div>
+
+    `).join("") || "No images found.";
+
+   }).catch(() => {
+
+    const area = document.getElementById("modalPhotos");
+
+    if(area) area.textContent = "Images could not be loaded.";
+
+   });
+
+  });
+
+  nasaSearch(t.query,3).then(items => {
+
+   const img = document.getElementById("topic-" + i);
+
+   if(items[0] && img) {
+    img.src = imageURL(items[0]);
+   }
+
+  }).catch(() => {});
+
+ });
+
+}
+
+/* GALLERY RESULTS */
+
+function photoCards(items) {
+
+ if(!items.length) {
+  return '<p class="loading">No images found. Try another search.</p>';
+ }
+
+ return '<div class="gallery">' + items.map(item => `
+
+  <article class="photo">
+
+   <a href="${escapeHTML(sourceURL(item))}" target="_blank">
+
+    <img
+     loading="lazy"
+     src="${escapeHTML(imageURL(item))}"
+     alt="${escapeHTML(itemTitle(item))}"
+    >
+
+   </a>
+
+   <div class="photo-info">
+
+    <h3>${escapeHTML(itemTitle(item))}</h3>
+
+    <p>Credit: ${escapeHTML(itemCredit(item))}</p>
+
+    <a href="${escapeHTML(sourceURL(item))}" target="_blank">
+     VIEW SOURCE ↗
+    </a>
+
+   </div>
+
+  </article>
+
+ `).join("") + '</div>';
+
+}
+
+/* FEATURED SPACE IMAGE */
+
+async function loadFeatured() {
+
+ try {
+
+  const items = await nasaSearch(
+   "Carina Nebula James Webb",
+   5
+  );
+
+  if(items.length) {
+
+   const hero = imageURL(items[0]);
+
+   document.getElementById("heroImage").style.backgroundImage =
+    "url('" + hero.replace(/'/g,"%27") + "')";
+
+   const featured = items[1] || items[0];
+
+   document.getElementById("dailyImage").src =
+    imageURL(featured);
+
+   document.getElementById("dailyDescription").textContent =
+    itemDescription(featured).slice(0,380);
+
+   document.getElementById("dailyLink").href =
+    sourceURL(featured);
+
+  }
+
+ } catch(e) {
+
+  document.getElementById("dailyDescription").textContent =
+   "Visit NASA's image library to explore real space photography.";
+
+ }
+
+}
+
+/* SEARCH FUNCTION */
+
+document.getElementById("searchForm").addEventListener(
+ "submit",
+ async e => {
+
+  e.preventDefault();
+
+  const query = document.getElementById("searchInput").value.trim();
+
+  const results = document.getElementById("searchResults");
+
+  if(!query) return;
+
+  results.innerHTML =
+   '<div class="loading">Searching NASA\\'s image collection...</div>';
+
+  try {
+
+   const items = await nasaSearch(query,12);
+
+   results.innerHTML = photoCards(items);
+
+  } catch(err) {
+
+   results.innerHTML =
+    '<p class="loading">The image library could not be reached. Please check your internet connection and try again.</p>';
+
+  }
+
+ }
+);
+
+/* MOBILE NAVIGATION */
+
+document.getElementById("menuBtn").addEventListener("click",() => {
+
+ document.getElementById("navLinks").classList.toggle("open");
+
+});
+
+document.querySelectorAll(".links a").forEach(link => {
+
+ link.addEventListener("click",() => {
+
+  document.getElementById("navLinks").classList.remove("open");
+
+ });
+
+});
+
+/* START WEBSITE */
+
+renderPlanets();
+
+renderTopics();
+
+loadFeatured();
+
+</script>
+
+</body>
+</html>
