@@ -1,4 +1,6 @@
 
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -853,11 +855,11 @@ footer{
  <div class="container daily">
 
   <div class="daily-image">
-   <img id="dailyImage" alt="NASA astronomy image" loading="lazy">
+   <img id="dailyImage" src="images/galaxies.jpeg" alt="Galaxy space image" loading="lazy">
   </div>
 
   <div class="daily-copy">
-   <div class="kicker">FROM NASA'S IMAGE LIBRARY</div>
+   <div class="kicker">FEATURED SPACE IMAGE</div>
    <h2>Look deeper into space.</h2>
 
    <p id="dailyDescription">
@@ -1244,180 +1246,91 @@ document.addEventListener("keydown",e => {
 function renderPlanets() {
 
  planetGrid.innerHTML = planets.map(p => `
-
   <article class="planet" data-planet="${p.name}">
-
    <div class="planet-img">
-    <img loading="lazy" id="planet-${p.name}" alt="${p.name} NASA image">
+    <img loading="lazy"
+     src="images/${p.name.toLowerCase()}.jpeg"
+     alt="${p.name} planet image"
+     onerror="this.style.display='none'">
    </div>
-
    <div class="planet-body">
-
     <div class="planet-number">PLANET ${p.number}</div>
-
     <h3>${p.name}</h3>
-
     <p>${p.desc}</p>
-
     <span class="open-label">DISCOVER MORE ↗</span>
-
    </div>
-
   </article>
-
  `).join("");
 
  planets.forEach(p => {
-
-  const card = planetGrid.querySelector(
-   '[data-planet="' + p.name + '"]'
-  );
-
+  const card = planetGrid.querySelector('[data-planet="' + p.name + '"]');
   card.addEventListener("click",() => {
-
    openModal(p.name,`
-
+    <img src="images/${p.name.toLowerCase()}.jpeg"
+     alt="${p.name}" onerror="this.style.display='none'">
     <p>${escapeHTML(p.more)}</p>
-
     <p style="margin-top:14px">
      <strong>QUICK FACT</strong><br>
      ${escapeHTML(p.fact)}
     </p>
-
     <p style="margin-top:15px">
-     <a style="color:#b9c8ff"
-      target="_blank"
+     <a style="color:#b9c8ff" target="_blank"
       href="https://science.nasa.gov/solar-system/planets/">
       READ NASA'S PLANET GUIDE ↗
      </a>
     </p>
-
    `);
-
   });
-
-  nasaSearch(p.query,3).then(items => {
-
-   const img = document.getElementById("planet-" + p.name);
-
-   if(items[0] && img) {
-    img.src = imageURL(items[0]);
-   }
-
-  }).catch(() => {});
-
  });
-
 }
 
 /* EXPLORATION CARDS */
 
+const topicImageFiles = [
+ "black-holes",
+ "galaxies",
+ "nebulae",
+ "exoplanets",
+ "moons",
+ "supernovae",
+ "neutron-stars",
+ "sun",
+ "universe"
+];
+
 function renderTopics() {
 
  topicGrid.innerHTML = topics.map((t,i) => `
-
   <article class="topic" data-topic="${i}">
-
-   <img loading="lazy" id="topic-${i}" alt="${t.name} space image">
-
+   <img loading="lazy"
+    src="images/${topicImageFiles[i]}.jpeg"
+    alt="${t.name} space image"
+    onerror="this.style.display='none'">
    <div class="topic-copy">
-
     <small>${t.tag}</small>
-
     <h3>${t.name}</h3>
-
     <p>${t.desc}</p>
-
     <span>EXPLORE TOPIC ↗</span>
-
    </div>
-
   </article>
-
  `).join("");
 
  topics.forEach((t,i) => {
-
-  const card = topicGrid.querySelector(
-   '[data-topic="' + i + '"]'
-  );
-
+  const card = topicGrid.querySelector('[data-topic="' + i + '"]');
   card.addEventListener("click",() => {
-
    openModal(t.name,`
-
+    <img src="images/${topicImageFiles[i]}.jpeg"
+     alt="${t.name}" onerror="this.style.display='none'">
     <p>${escapeHTML(t.more)}</p>
-
     <p style="margin-top:15px">
-     <a style="color:#b9c8ff"
-      target="_blank"
+     <a style="color:#b9c8ff" target="_blank"
       href="https://science.nasa.gov/">
       EXPLORE NASA SCIENCE ↗
      </a>
     </p>
-
-    <div id="modalPhotos" class="loading">
-     Finding NASA images...
-    </div>
-
    `);
-
-   nasaSearch(t.query,3).then(items => {
-
-    const area = document.getElementById("modalPhotos");
-
-    if(!area) return;
-
-    area.className = "";
-
-    area.innerHTML = items.map(item => `
-
-     <div style="margin-top:16px">
-
-      <img
-       src="${escapeHTML(imageURL(item))}"
-       alt="${escapeHTML(itemTitle(item))}"
-       style="width:100%;max-height:230px;object-fit:cover"
-      >
-
-      <p style="font-size:10px;color:#9ba8bd">
-       ${escapeHTML(itemTitle(item))}
-       · ${escapeHTML(itemCredit(item))}
-      </p>
-
-      <a
-       style="font-size:10px;color:#b9c8ff"
-       target="_blank"
-       href="${escapeHTML(sourceURL(item))}">
-       VIEW ORIGINAL ↗
-      </a>
-
-     </div>
-
-    `).join("") || "No images found.";
-
-   }).catch(() => {
-
-    const area = document.getElementById("modalPhotos");
-
-    if(area) area.textContent = "Images could not be loaded.";
-
-   });
-
   });
-
-  nasaSearch(t.query,3).then(items => {
-
-   const img = document.getElementById("topic-" + i);
-
-   if(items[0] && img) {
-    img.src = imageURL(items[0]);
-   }
-
-  }).catch(() => {});
-
  });
-
 }
 
 /* GALLERY RESULTS */
@@ -1515,7 +1428,7 @@ document.getElementById("searchForm").addEventListener(
   if(!query) return;
 
   results.innerHTML =
-   '<div class="loading">Searching NASA\\'s image collection...</div>';
+   '<div class="loading">Searching NASA\'s image collection...</div>';
 
   try {
 
@@ -1553,13 +1466,18 @@ document.querySelectorAll(".links a").forEach(link => {
 
 /* START WEBSITE */
 
+document.getElementById("heroImage").style.backgroundImage =
+ "url('images/nebulae.jpeg')";
+
 renderPlanets();
 
 renderTopics();
-
-loadFeatured();
 
 </script>
 
 </body>
 </html>
+
+
+
+
